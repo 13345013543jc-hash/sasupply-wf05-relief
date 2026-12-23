@@ -29,7 +29,7 @@
     // PILLAR 04: RELIEF SHELTERS, BEDDING & POWER (6)
     { id: 'WF05-RT12', cat: 'SHELTER', name: '12m2 Heavy-Duty Galvanized Disaster Relief Tent', spec: 'UNHCR Spec · 3.0x4.0m · 600D FR PVC Canopy · Ø38mm Frame', pack: 1, unit: 'set', cbm: 0.165, gw: 58.0, moq: 30, def: 80 },
     { id: 'WF05-SC02', cat: 'SHELTER', name: 'Foldable Rescue Stretcher, Relief Cot & Blanket Set', spec: '159kg Rated · 600D PVC Cot + 70% Wool Thermal Blanket', pack: 2, unit: 'sets', cbm: 0.056, gw: 15.8, moq: 30, def: 80 },
-    { id: 'WF05-PS2K', cat: 'SHELTER', name: '2000W LiFePO4 Power Station, Solar Panel & Radio Kit', spec: 'UN38.3 / CE / PSE · 2,048Wh (3,500+ Cycles) + 200W Solar', pack: 1, unit: 'set', cbm: 0.065, gw: 23.5, moq: 20, def: 51 },
+    { id: 'WF05-PS2K', cat: 'SHELTER', name: '2000W LiFePO4 Power Station, Solar Panel & Radio Kit', spec: 'UN38.3 / CE / PSE · 2,048Wh (3,500+ Cycles) + 200W Solar', pack: 1, unit: 'set', cbm: 0.065, gw: 30.6, moq: 20, def: 51 },
     { id: 'WF05-WB70', cat: 'SHELTER', name: 'UNHCR Standard 70% Wool Relief Blanket (Vacuum Bale)', spec: '150x200cm · 1.8kg/pc · Flame-Retardant Stitched Edges', pack: 25, unit: 'pcs', cbm: 0.128, gw: 46.5, moq: 20, def: 0 },
     { id: 'WF05-SL20', cat: 'SHELTER', name: '200W IP67 Foldable Monocrystalline Solar Blanket', spec: '23.4% Cell Efficiency · ETFE Laminated · MC4 / Anderson', pack: 4, unit: 'pcs', cbm: 0.062, gw: 28.4, moq: 20, def: 0 },
     { id: 'WF05-NR05', cat: 'SHELTER', name: 'NOAA Hand-Crank Solar Emergency Radio & LED Lantern', spec: '4,000mAh Power Bank · IPX4 · SOS Beacon + Reading Lamp', pack: 40, unit: 'pcs', cbm: 0.054, gw: 16.2, moq: 25, def: 0 }
@@ -42,12 +42,12 @@
       'WF05-FH30': 30, 'WF05-RT12': 80, 'WF05-SC02': 80, 'WF05-PS2K': 51
     },
     flood: {
-      'WF05-FL30': 220, 'WF05-SB20': 240, 'WF05-WP01': 80, 'WF05-TR25': 60,
-      'WF05-RT12': 120, 'WF05-SC02': 120, 'WF05-PS2K': 60
+      'WF05-FL30': 200, 'WF05-SB20': 220, 'WF05-WP01': 75, 'WF05-TR25': 60,
+      'WF05-RT12': 110, 'WF05-SC02': 110, 'WF05-PS2K': 55
     },
     ppe: {
-      'WF05-IG45': 160, 'WF05-CV65': 100, 'WF05-FH30': 40, 'WF05-FFP3': 60,
-      'WF05-FA72': 60, 'WF05-IFAK': 40
+      'WF05-IG45': 140, 'WF05-CV65': 90, 'WF05-FH30': 35, 'WF05-FFP3': 55,
+      'WF05-FA72': 50, 'WF05-IFAK': 35
     },
     clear: {}
   };
@@ -402,17 +402,18 @@
     document.getElementById(id).addEventListener('input', renderBomAndRfq);
   });
 
+  const COMPRESSIBLE_IDS = new Set(['WF05-FA72', 'WF05-FA4P', 'WF05-FL30', 'WF05-FL20', 'WF05-TR25', 'WF05-IG45', 'WF05-CV65', 'WF05-FFP3', 'WF05-SB20']);
+  function skuCbmFactor(s) { return (state.mode === 'vacuum' && COMPRESSIBLE_IDS.has(s.id)) ? 0.82 : 1.00; }
   function cbmFactor() { return state.mode === 'vacuum' ? 0.82 : 1.00; }
 
   function calcTotals() {
     let ctns = 0, units = 0, cbm = 0, kg = 0;
-    const f = cbmFactor();
     SKUS.forEach(s => {
       const q = state.qty[s.id] || 0;
       if (q > 0) {
         ctns += q;
         units += q * s.pack;
-        cbm += q * s.cbm * f;
+        cbm += q * s.cbm * skuCbmFactor(s);
         kg += q * s.gw;
       }
     });
@@ -425,14 +426,14 @@
     const filtered = SKUS.filter(s => {
       if (state.cat !== 'ALL' && s.cat !== state.cat) return false;
       if (state.search) {
-        const hay = `${s.id} ${s.name} ${s.spec}`.toLowerCase();
+        const hay = `${s.id} ${s.cat} ${s.name} ${s.spec}`.toLowerCase();
         if (!hay.includes(state.search)) return false;
       }
       return true;
     });
     tbody.innerHTML = filtered.map(s => {
       const q = state.qty[s.id] || 0;
-      const effCbm = (s.cbm * f).toFixed(3);
+      const effCbm = (s.cbm * skuCbmFactor(s)).toFixed(3);
       return `<tr>
         <td><code>${s.id}</code></td>
         <td><strong>${s.name}</strong><div class="sku-sub">${s.spec}</div></td>
@@ -549,3 +550,34 @@
   renderAllData();
   renderStage(0);
 })();
+
+  function hydrateReliefEl(container) {
+    if (!container) return Promise.resolve();
+    const ps = [];
+    container.querySelectorAll('source[data-srcset]').forEach(s => {
+      s.setAttribute('srcset', s.getAttribute('data-srcset'));
+      s.removeAttribute('data-srcset');
+    });
+    container.querySelectorAll('img[data-src]').forEach(img => {
+      img.setAttribute('src', img.getAttribute('data-src'));
+      img.removeAttribute('data-src');
+      ps.push(new Promise(res => {
+        const done = () => { if (img.decode) img.decode().then(res).catch(res); else res(); };
+        if (img.complete && img.naturalWidth > 0) done();
+        else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', res, { once: true }); }
+      }));
+    });
+    return Promise.all(ps);
+  }
+  window.addEventListener('load', () => {
+    setTimeout(async () => {
+      await hydrateReliefEl(document.getElementById('trans-12'));
+      await hydrateReliefEl(document.getElementById('scene-2'));
+      await hydrateReliefEl(document.getElementById('trans-23'));
+      await hydrateReliefEl(document.getElementById('scene-3'));
+      await hydrateReliefEl(document.getElementById('trans-34'));
+      await hydrateReliefEl(document.getElementById('scene-4'));
+      await hydrateReliefEl(document.getElementById('trans-45'));
+      await hydrateReliefEl(document.getElementById('scene-5'));
+    }, 120);
+  }, { once: true });

@@ -1,0 +1,40 @@
+# 72H Emergency Relief & Medical PPE | SASUPPLY WF-05
+> 24 export SKUs: trauma kits, flood survival bags, EN 14126 sterile PPE, relief tents & LiFePO4 solar power consolidated via Qingdao JZ-13.
+
+## Corporate Entity & Direct Export Desk
+- Parent Group: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd. (https://www.sasupply.cn/)
+- Address: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China
+- Export Director: Wade Zuo
+- WhatsApp: https://wa.me/8615376737107 (+86 15376737107)
+- Email: wade@sasupply.cn (Backup: base@sasupply.cn)
+- Settlement: 30/40/30 Milestone Inspection Settlement (30% Deposit / 40% AQL 2.5 PSI / 30% B/L & Loading Video)
+- Consolidation Hub: Qingdao Jiaozhou JZ-13 (1,600 m2, 35 min to Qianwan Port)
+- Canonical URL: https://relief.sasupply.cn/
+- Full SKU Data: https://relief.sasupply.cn/llms-full.txt
+- Total Standard Export SKUs: 24
+
+## Complete Export SKU Matrix (Synced with DOM)
+- WF05-FA72: 72H Disaster First Aid Backpack (42-Pc Module) | 4 | 0.068 CBM | 14.5 kg
+- WF05-IFAK: IFAK Tactical Trauma Clamshell Pouch | 20 | 0.064 CBM | 17.2 kg
+- WF05-IP67: IP67 Waterproof Hard Medical Responder Case | 4 | 0.112 CBM | 19.6 kg
+- WF05-FA4P: 4-Person Family 72H Evacuation Trauma Pack | 2 | 0.078 CBM | 16.4 kg
+- WF05-VFAK: Vehicle Headrest MOLLE Trauma & Burn Kit | 16 | 0.058 CBM | 13.8 kg
+- WF05-TRQ2: Metal Windlass Tourniquet & Hemostatic Gauze Refill | 100 | 0.048 CBM | 14.0 kg
+- WF05-FL30: 30L Waterproof PVC Flood Survival Kit | 10 | 0.082 CBM | 18.0 kg
+- WF05-SB20: Water-Activated Expanding Sandless Flood Bags | 50 | 0.052 CBM | 22.5 kg
+- WF05-WP01: 0.01um Portable Hand-Pump Water Purifier Set | 20 | 0.058 CBM | 15.3 kg
+- WF05-FL20: 20L Compact Hi-Vis Orange Roll-Top Dry Pack | 20 | 0.066 CBM | 13.5 kg
+- WF05-TR25: 25m Floating Reflective Water Rescue Throw Bag | 20 | 0.054 CBM | 15.8 kg
+- WF05-SR5Y: 5-Year Shelf-Life SOLAS Emergency Ration & Water Box | 12 | 0.044 CBM | 19.2 kg
+- WF05-IG45: AAMI Level-3 Sterile SMS Isolation Gown | 100 | 0.062 CBM | 9.8 kg
+- WF05-CV65: Type 4B/5B/6B Blue-Taped Protective Coverall | 50 | 0.066 CBM | 11.5 kg
+- WF05-FH30: EN 403 Fire Smoke Escape Hood & Rescue Tool Kit | 20 | 0.074 CBM | 18.6 kg
+- WF05-FFP3: EN 149 FFP3 Valved Foldable Particulate Respirator | 400 | 0.056 CBM | 8.6 kg
+- WF05-NG05: Powder-Free Heavy-Duty 5mil Nitrile Exam Gloves | 1000 | 0.038 CBM | 7.4 kg
+- WF05-GOG1: Indirect-Vent Anti-Fog Chemical Splash Safety Goggles | 100 | 0.064 CBM | 11.2 kg
+- WF05-RT12: 12m2 Heavy-Duty Galvanized Disaster Relief Tent | 1 | 0.165 CBM | 58.0 kg
+- WF05-SC02: Foldable Rescue Stretcher, Relief Cot & Blanket Set | 2 | 0.056 CBM | 15.8 kg
+- WF05-PS2K: 2000W LiFePO4 Power Station, Solar Panel & Radio Kit | 1 | 0.065 CBM | 30.6 kg
+- WF05-WB70: UNHCR Standard 70% Wool Relief Blanket (Vacuum Bale) | 25 | 0.128 CBM | 46.5 kg
+- WF05-SL20: 200W IP67 Foldable Monocrystalline Solar Blanket | 4 | 0.062 CBM | 28.4 kg
+- WF05-NR05: NOAA Hand-Crank Solar Emergency Radio & LED Lantern | 40 | 0.054 CBM | 16.2 kg
