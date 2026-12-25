@@ -99,7 +99,7 @@
       if (img.getAttribute('src') !== target) img.setAttribute('src', target);
     });
   }
-  hydrateLazyMedia();
+  window.addEventListener('load', function(){ setTimeout(hydrateLazyMedia, 80); }, { once: true });
   window.addEventListener('resize', hydrateLazyMedia);
 
   function easeTheatrical(t) {
@@ -496,7 +496,7 @@
     listEl.innerHTML = active.length
       ? active.map(s => {
           const q = state.qty[s.id];
-          return `<div class="bom-row"><span><strong>${s.id}</strong> ${s.name}</span><span>${q} ctns (${(q * s.pack).toLocaleString()} ${s.unit}) · ${(q * s.cbm * f).toFixed(2)} CBM</span></div>`;
+          return `<div class="bom-row"><span><strong>${s.id}</strong> ${s.name}</span><span>${q} ctns (${(q * s.pack).toLocaleString()} ${s.unit}) · ${(q * s.cbm * skuCbmFactor(s)).toFixed(2)} CBM</span></div>`;
         }).join('')
       : '<p class="empty-note">No cartons selected. Choose a preset above or add SKUs in the catalog.</p>';
 
@@ -520,7 +520,7 @@
       '----------------------------------------------------------------',
       ...active.map((s, idx) => {
         const q = state.qty[s.id];
-        return `${idx + 1}. [${s.id}] ${s.name} | ${q} ctns (${(q * s.pack).toLocaleString()} ${s.unit}) | ${(q * s.cbm * f).toFixed(2)} CBM | ${((q * s.gw) / 1000).toFixed(2)} MT`;
+        return `${idx + 1}. [${s.id}] ${s.name} | ${q} ctns (${(q * s.pack).toLocaleString()} ${s.unit}) | ${(q * s.cbm * skuCbmFactor(s)).toFixed(2)} CBM | ${((q * s.gw) / 1000).toFixed(2)} MT`;
       }),
       '----------------------------------------------------------------',
       `TOTAL: ${t.units.toLocaleString()} units | ${t.ctns.toLocaleString()} cartons | ${t.cbm.toFixed(2)} CBM | ${t.mt.toFixed(2)} MT`,

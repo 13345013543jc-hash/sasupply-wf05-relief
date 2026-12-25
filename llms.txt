@@ -1,14 +1,31 @@
-# 72H Emergency Relief & Medical PPE | SASUPPLY WF-05
-> 24 export SKUs: trauma kits, flood survival bags, EN 14126 sterile PPE, relief tents & LiFePO4 solar power consolidated via Qingdao JZ-13.
+# SASUPPLY WF-05 Emergency Relief & Medical PPE
+> Bulk 72H disaster relief kits, CoTCCC IFAK pouches, IPX6 flood bags, AAMI Level-3 / EN 14126 PPE, UNHCR 12m2 tents and 2048Wh LiFePO4 solar in mixed 40HQ.
 
-## Corporate Entity & Direct Export Desk
-- Parent Group: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd. (https://www.sasupply.cn/)
-- Address: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China
-- Export Director: Wade Zuo
-- WhatsApp: https://wa.me/8615376737107 (+86 15376737107)
-- Email: wade@sasupply.cn (Backup: base@sasupply.cn)
-- Settlement: 30/40/30 Milestone Inspection Settlement (30% Deposit / 40% AQL 2.5 PSI / 30% B/L & Loading Video)
-- Consolidation Hub: Qingdao Jiaozhou JZ-13 (1,600 m2, 35 min to Qianwan Port)
-- Canonical URL: https://relief.sasupply.cn/
-- Full SKU Data: https://relief.sasupply.cn/llms-full.txt
-- Total Standard Export SKUs: 24
+## Corporate Entity & Direct Export Contact
+- Legal Entity: SASUPPLY Co., Ltd. | Junhong (Qingdao) International Trading Co., Ltd.
+- Headquarters: Building 179, Huanghe East Road, Huangdao District, Qingdao, Shandong, China
+- Export Director: Wade Zuo | WhatsApp: +86 15376737107 | Email: wade@sasupply.cn (Backup: base@sasupply.cn)
+- Parent Portal: https://www.sasupply.cn/
+- Consolidation & Settlement: 30/40/30 AQL 2.5 milestone settlement via Qingdao Jiaozhou JZ-13 (1,600 m2, ~35 min to Qingdao Qianwan Port)
+
+## 4 Flagship Product Lines
+- Pillar 01 - First Aid & CoTCCC Trauma (6 SKUs): WF05-FA72 72H 42-Pc 600D Ripstop Disaster First Aid Backpack, WF05-IFAK CoTCCC Tactical Trauma Clamshell Pouch, WF05-IP67 Waterproof Hard Medical Responder Case, WF05-FA4P 4-Person 40L 118-Pc Evacuation Pack, WF05-VFAK Vehicle Headrest MOLLE Trauma & Burn Kit, WF05-TRQ2 Anodized Aluminum Windlass Tourniquet & Kaolin Hemostatic Gauze Refill
+- Pillar 02 - Flood Response & Water Survival (6 SKUs): WF05-FL30 30L IPX6 HF-Welded 500D PVC Flood Survival Kit, WF05-SB20 400x600mm Water-Activated SAP Sandless Flood Bags, WF05-WP01 0.01um Hollow-Fiber UF Hand-Pump Water Purifier Set (2,000L), WF05-FL20 20L Hi-Vis Roll-Top Dry Pack, WF05-TR25 25m 6kN Floating Reflective Water Rescue Throw Bag, WF05-SR5Y 5-Year SOLAS 2,400 kcal Ration & Sterile Water Box
+- Pillar 03 - Sterile Medical PPE & Respiratory (6 SKUs): WF05-IG45 45gsm EO-Sterile AAMI Level-3 Ultrasonic-Seam SMS Isolation Gown, WF05-CV65 65gsm Type 4B/5B/6B EN 14126 Cat III Blue-Taped Microporous Coverall, WF05-FH30 EN 403:2004 30-Min CO/HCN/Smoke Fire Escape Hood, WF05-FFP3 EN 149 FFP3 CE 2834 Valved Foldable Respirator, WF05-NG05 5mil Powder-Free Nitrile Exam Gloves, WF05-GOG1 EN 166 1B34 Indirect-Vent Anti-Fog Chemical Splash Goggles
+- Pillar 04 - Relief Shelters, Bedding & Solar Power (6 SKUs): WF05-RT12 12m2 (3.0x4.0m) UNHCR-Spec Hot-Dip Galvanized Ø38mm Frame Disaster Relief Tent (600D 3,000mm FR PVC Canopy), WF05-SC02 159kg-Rated Foldable Rescue Stretcher / Cot & 70% Wool Blanket Set, WF05-PS2K 2000W / 2,048Wh UN38.3 LiFePO4 Power Station + 200W Solar & Radio Kit, WF05-WB70 150x200cm 1.8kg UNHCR 70% Wool Relief Blanket (Vacuum Bale), WF05-SL20 200W IP67 23.4% ETFE Foldable Monocrystalline Solar Blanket, WF05-NR05 NOAA 4,000mAh IPX4 Hand-Crank Solar Radio & LED Lantern
+
+## Verified Standards & Quality Control
+- CE / FDA Class I / ISO 13485 (WF05-FA72 72H first aid backpack, WF05-IP67 hard responder case)
+- CoTCCC Standard (WF05-IFAK tactical trauma clamshell pouch with aluminum windlass tourniquet); DIN 13164 / ANSI Class A (WF05-VFAK vehicle MOLLE trauma & burn kit)
+- AAMI PB70 Level-3 & EN 13795 with EO Sterilization (WF05-IG45 45gsm ultrasonic-seam SMS isolation gown)
+- EN 14126 Bio-Barrier Cat III Type 4B/5B/6B (WF05-CV65 65gsm blue-taped microporous coverall)
+- EN 403:2004 30-min CO/HCN/smoke protection (WF05-FH30 fire escape hood); EN 149 FFP3 CE 2834 (WF05-FFP3 valved respirator); EN 374 / ASTM D6319 (WF05-NG05 5mil nitrile exam gloves); EN 166 1B34 (WF05-GOG1 anti-fog chemical splash goggles)
+- IPX6 HF-Welded 500D PVC tested to 48.5 kPa hydrostatic pressure (WF05-FL30, WF05-FL20); IP67 dust/waterproof protection (WF05-IP67 hard medical case, WF05-SL20 200W ETFE solar blanket); IPX4 (WF05-NR05 NOAA radio)
+- SGS-tested 0.01um Hollow-Fiber UF + Activated Carbon 2,000L water filtration (WF05-WP01); SOLAS 5-year shelf-life 2,400 kcal emergency ration & sterile water pouches (WF05-SR5Y, WF05-FL30)
+- UNHCR Spec (WF05-RT12 12m2 3,000mm waterproof flame-retardant relief tent & WF05-WB70 150x200cm 1.8kg 70% wool blanket); UN38.3 / CE / PSE lithium transport compliance (WF05-PS2K 2,048Wh LiFePO4 power station); ISPM-15 fumigation-free UNGM-standard export palletizing
+
+## Technical Procurement & FCL Insights
+- https://relief.sasupply.cn/insights/
+- https://relief.sasupply.cn/insights/aami-level-3-gown-vs-en14126-coverall-guide/
+- https://relief.sasupply.cn/insights/disaster-relief-qc-dossier-ipx6-eo-un38-3/
+- https://relief.sasupply.cn/insights/72h-disaster-relief-40hq-20gp-loading-plan/
