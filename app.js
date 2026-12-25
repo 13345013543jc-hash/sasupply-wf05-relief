@@ -1,3 +1,4 @@
+const __yieldToMain = () => (globalThis.scheduler && typeof globalThis.scheduler.yield === "function") ? globalThis.scheduler.yield() : new Promise((r) => setTimeout(r, 0));
 (() => {
   'use strict';
 
@@ -94,12 +95,30 @@
 
   function hydrateLazyMedia() {
     const mobile = isMobilePortrait();
-    document.querySelectorAll('img[data-src]').forEach(img => {
-      const target = mobile && img.dataset.msrc ? img.dataset.msrc : img.dataset.src;
-      if (img.getAttribute('src') !== target) img.setAttribute('src', target);
+    const groups = ['#trans-12', '#scene-2', '#trans-23', '#scene-3', '#trans-34', '#scene-4', '#trans-45', '#scene-5'];
+    const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 160));
+    const hydrateBox = (sel) => {
+      const box = document.querySelector(sel);
+      if (!box) return Promise.resolve();
+      box.querySelectorAll('source[data-srcset]').forEach(s => {
+        if (s.dataset.srcset) { s.setAttribute('srcset', s.dataset.srcset); s.removeAttribute('data-srcset'); }
+      });
+      const ps = Array.from(box.querySelectorAll('img[data-src]')).map(img => new Promise(res => {
+        const target = mobile && img.dataset.msrc ? img.dataset.msrc : img.dataset.src;
+        if (!target || img.getAttribute('src') === target) { res(); return; }
+        const done = () => { if (typeof img.decode === 'function') img.decode().then(res).catch(res); else res(); };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', res, { once: true });
+        img.setAttribute('src', target);
+      }));
+      return Promise.all(ps);
+    };
+    let chain = Promise.resolve();
+    groups.forEach((sel, idx) => {
+      chain = chain.then(() => idx < 2 ? hydrateBox(sel) : new Promise(r => runIdle(() => hydrateBox(sel).then(r), { timeout: 2200 })));
     });
   }
-  window.addEventListener('load', function(){ setTimeout(hydrateLazyMedia, 80); }, { once: true });
+  window.addEventListener('load', function(){ hydrateLazyMedia(); }, { once: true });
   window.addEventListener('resize', hydrateLazyMedia);
 
   function easeTheatrical(t) {
@@ -362,7 +381,10 @@
   });
   dialogs.forEach(dlg => {
     dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    let _od = false;
+    const _out = (ev) => { const r = dlg.getBoundingClientRect(); return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom; };
+    dlg.addEventListener('pointerdown', (e) => { _od = (e.target === dlg) && _out(e); });
+    dlg.addEventListener('pointerup', (e) => { if (_od && e.target === dlg && _out(e)) dlg.close(); _od = false; });
     dlg.addEventListener('close', updateDialogLock);
   });
   document.getElementById('jumpToBom').addEventListener('click', () => {
@@ -435,16 +457,16 @@
       const q = state.qty[s.id] || 0;
       const effCbm = (s.cbm * skuCbmFactor(s)).toFixed(3);
       return `<tr>
-        <td><code>${s.id}</code></td>
+        <th scope="row"><code>${s.id}</code></th>
         <td><strong>${s.name}</strong><div class="sku-sub">${s.spec}</div></td>
         <td>${s.pack.toLocaleString()} ${s.unit}</td>
         <td>${effCbm} m3 / ${s.gw.toFixed(1)} kg</td>
         <td>${s.moq} ctns</td>
         <td>
           <div class="qty-ctrl">
-            <button type="button" data-step="-10" data-sku="${s.id}" aria-label="Decrease cartons">-</button>
+            <button type="button" data-step="-10" data-sku="${s.id}" aria-label="Decrease ${s.id} cartons">-</button>
             <input type="number" min="0" step="1" value="${q}" data-qty="${s.id}" aria-label="Cartons for ${s.id}" />
-            <button type="button" data-step="10" data-sku="${s.id}" aria-label="Increase cartons">+</button>
+            <button type="button" data-step="10" data-sku="${s.id}" aria-label="Increase ${s.id} cartons">+</button>
           </div>
         </td>
       </tr>`;
@@ -581,3 +603,5 @@
       await hydrateReliefEl(document.getElementById('scene-5'));
     }, 120);
   }, { once: true });
+
+;(function(){if('onscrollend' in window){window.addEventListener('scrollend',function(){document.documentElement.dataset.scrollState='idle';},{passive:true});}})();
